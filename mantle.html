@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mantle MoMNTum Infographic</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at center, #0a0f2c, #02040f);
+  color: white;
+  overflow-x: hidden;
+  
+}
+
+/* 🌌 Animated background */
+body::before {
+  content: "";
+  position: fixed;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(white 1px, transparent 1px);
+  background-size: 40px 40px;
+  animation: moveStars 60s linear infinite;
+  opacity: 0.1;
+
+
+  
+}
+
+@keyframes moveStars {
+  from { transform: translate(0,0); }
+  to { transform: translate(-500px,-500px); }
+}
+
+.container {
+  padding: 40px 20px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+/* Title */
+h1 {
+  text-align: center;
+  font-size: 2.8rem;
+  margin-bottom: 10px;
+  background: linear-gradient(90deg,#00c3ff,#7b61ff);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.subtitle {
+  text-align: center;
+  opacity: 0.7;
+  margin-bottom: 50px;
+}
+
+/* Timeline */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 20px;
+  border-radius: 15px;
+  backdrop-filter: blur(10px);
+  transition: 0.4s;
+}
+
+.card:hover {
+  transform: translateY(-5px) scale(1.02);
+  border-color: #7b61ff;
+}
+
+.card h2 {
+  margin-bottom: 10px;
+  color: #00c3ff;
+}
+
+.metric {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+/* Flow arrows */
+.arrow {
+  text-align: center;
+  font-size: 2rem;
+  opacity: 0.5;
+}
+
+/* Glow animation */
+.glow {
+  animation: glowPulse 2s infinite alternate;
+}
+
+@keyframes glowPulse {
+  from { text-shadow: 0 0 5px #00c3ff; }
+  to { text-shadow: 0 0 20px #7b61ff; }
+}
+
+footer {
+  text-align: center;
+  margin-top: 50px;
+  opacity: 0.6;
+}
+</style>
+</head>
+
+<body>
+  <!-- GLOBAL ANIMATED BACKGROUND -->
+<div class="bg-map">
+  <canvas id="networkCanvas"></canvas>
+</div>
+
+<div class="container">
+
+<h1 class="glow">Mantle MoMNTum</h1>
+<p class="subtitle">The Rise of the Distribution Layer</p>
+
+<div class="timeline">
+
+<div class="card">
+  <h2>⚙️ Foundation</h2>
+  <p>Modular Layer 2 on Ethereum using Optimistic Rollups & EigenDA</p>
+  <div class="metric">500 TPS ⚡</div>
+</div>
+
+<div class="arrow">⬇</div>
+
+<div class="card">
+  <h2>🏦 CeDeFi Flywheel</h2>
+  <p>Bybit + Mantle Vault connects CeFi liquidity to DeFi</p>
+  <div class="metric">$200M+ TVL</div>
+</div>
+
+<div class="arrow">⬇</div>
+
+<div class="card">
+  <h2>📈 DeFi Explosion</h2>
+  <p>Massive ecosystem growth across protocols</p>
+  <div class="metric">+230% Growth</div>
+  <div class="metric">$755M TVL</div>
+</div>
+
+<div class="arrow">⬇</div>
+
+<div class="card">
+  <h2>🌍 RWA Breakthrough</h2>
+  <p>xStocksFi brings tokenized equities on-chain</p>
+  <div class="metric">24/7 Trading</div>
+</div>
+
+<div class="arrow">⬇</div>
+
+<div class="card">
+  <h2>🚀 The Future</h2>
+  <p>AI Layer • Distribution Layer • Global Liquidity</p>
+  <div class="metric">∞ Potential</div>
+</div>
+
+</div>
+
+<footer>
+Built for Mantle Movement Track 🚀
+</footer>
+
+</div>
+
+<script>
+// simple scroll animation
+const cards = document.querySelectorAll('.card');
+
+window.addEventListener('scroll', () => {
+  cards.forEach(card => {
+    const rect = card.getBoundingClientRect();
+    if(rect.top < window.innerHeight - 50){
+      card.style.opacity = 1;
+      card.style.transform = "translateY(0)";
+    }
+  });
+});
+
+// initial state
+cards.forEach(card => {
+  card.style.opacity = 0;
+  card.style.transform = "translateY(50px)";
+});
+</script>
+
+</body>
+</html>
